@@ -96,20 +96,17 @@ section {
   transform: translateY(-3px);
 }
 
-/* ========================================
-   NAVBAR
-======================================== */
+ /* NAVBAR */
 
 .site-header {
   width: 100%;
-  padding: 12px 7% 14px;
+  min-height: 90px;
+  padding: 12px 7%;
   display: grid;
-  grid-template-columns: 1fr auto;
-  grid-template-areas:
-    "brand contact"
-    "nav nav";
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-areas: "brand nav contact";
   align-items: center;
-  row-gap: 10px;
+  gap: 25px;
   background: var(--ivory);
   border-bottom: 1px solid var(--border);
   position: sticky;
@@ -135,36 +132,21 @@ section {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 35px;
-  width: 100%;
+  gap: 25px;
 }
 
 .main-nav a {
   position: relative;
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 1.2px;
+  letter-spacing: 1px;
   text-transform: uppercase;
+  white-space: nowrap;
   transition: color 0.3s ease;
-}
-
-.main-nav a::after {
-  content: "";
-  position: absolute;
-  bottom: -7px;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background: var(--burgundy);
-  transition: width 0.3s ease;
 }
 
 .main-nav a:hover {
   color: var(--burgundy);
-}
-
-.main-nav a:hover::after {
-  width: 100%;
 }
 
 .header-contact {
@@ -184,30 +166,18 @@ section {
   transition: all 0.3s ease;
 }
 
-.header-contact span {
-  font-size: 15px;
-}
-
 .header-contact:hover {
   background: transparent;
   color: var(--burgundy);
 }
 
-.menu-toggle {
-  display: none;
-}
-
-/* ========================================
-   HERO
-======================================== */
+/* HERO */
 
 .hero {
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  position: relative;
   overflow: hidden;
-  padding-bottom: 28px;
+  padding-bottom: 0;
 }
 
 .hero-picture {
@@ -220,18 +190,19 @@ section {
   display: block;
   width: 100%;
   height: auto;
-  max-width: 100%;
   object-fit: contain;
-  object-position: center;
 }
 
 .hero-button {
+  position: absolute;
+  left: 50%;
+  bottom: 35px;
+  transform: translateX(-50%);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 14px;
   min-width: 150px;
-  margin: 22px auto 0;
   padding: 15px 27px;
   background: var(--burgundy);
   border: 1px solid var(--burgundy);
@@ -241,17 +212,79 @@ section {
   letter-spacing: 1.5px;
   text-transform: uppercase;
   transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.hero-button:hover {
+  background: var(--white);
+  color: var(--burgundy);
 }
 
 .hero-button span {
   font-size: 15px;
 }
 
-.hero-button:hover {
-  background: transparent;
-  color: var(--burgundy);
-}
+/* MOBILE NAVBAR + HERO */
 
+@media (max-width: 700px) {
+
+  .site-header {
+    min-height: auto;
+    padding: 8px 5% 12px;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "brand contact"
+      "nav nav";
+    row-gap: 10px;
+  }
+
+  .brand img {
+    width: 78px;
+    height: 53px;
+  }
+
+  .header-contact {
+    min-width: 100px;
+    padding: 11px 13px;
+    font-size: 10px;
+  }
+
+  .main-nav {
+    width: 100%;
+    padding: 10px 0 2px;
+    justify-content: space-between;
+    gap: 18px;
+    overflow-x: auto;
+    white-space: nowrap;
+    border-top: 1px solid var(--border);
+    scrollbar-width: none;
+  }
+
+  .main-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .main-nav a {
+    flex: 0 0 auto;
+    font-size: 10px;
+    letter-spacing: 0.4px;
+  }
+
+  .hero {
+    padding-bottom: 22px;
+  }
+
+  .hero-button {
+    position: static;
+    transform: none;
+    margin: 16px auto 0;
+    display: flex;
+    width: fit-content;
+    min-width: 140px;
+    padding: 13px 22px;
+    font-size: 10px;
+  }
+}
 /* ========================================
    GENERAL SECTIONS
 ======================================== */
