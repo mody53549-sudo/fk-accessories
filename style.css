@@ -396,6 +396,7 @@ section {
   letter-spacing: 1px;
 }
 
+ 
 /* ========================================
    REVIEWS
 ======================================== */
@@ -418,20 +419,25 @@ section {
   width: 100%;
   height: 480px;
   overflow: hidden;
-  background: var(--ivory);
   position: relative;
+  background: var(--ivory);
 }
 
 .review-track {
   display: flex;
+  flex-direction: row;
+  direction: ltr;
   width: 100%;
   height: 100%;
   transition: transform 0.5s ease;
-  direction: ltr;
+  will-change: transform;
 }
 
 .review-track img {
+  display: block;
   flex: 0 0 100%;
+  min-width: 100%;
+  max-width: 100%;
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -452,6 +458,7 @@ section {
   border: 1px solid var(--burgundy);
   font-size: 26px;
   transition: all 0.3s ease;
+  z-index: 2;
 }
 
 .slider-arrow:hover {
@@ -482,6 +489,7 @@ section {
   border-radius: 10px;
   background: var(--burgundy);
 }
+
 
 /* ========================================
    CONTACT
