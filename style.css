@@ -273,16 +273,25 @@ section {
   .hero {
     padding-bottom: 22px;
   }
+ @media (max-width: 700px) {
+  .hero {
+    padding-bottom: 0;
+  }
 
   .hero-button {
-    position: static;
-    transform: none;
-    margin: 16px auto 0;
-    display: flex;
-    width: fit-content;
-    min-width: 140px;
-    padding: 13px 22px;
-    font-size: 10px;
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    margin: 0;
+
+    padding: 8px 18px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+}
   }
 }
 /* ========================================
