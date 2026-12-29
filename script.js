@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", () => {
 
   // ==============================
@@ -52,7 +53,6 @@ document.addEventListener("DOMContentLoaded", () => {
       `[data-page="${pageName}"]`
     );
 
-    // لو الصفحة مش موجودة نرجع للرئيسية
     if (!targetPage) {
       pageName = "home";
 
@@ -61,7 +61,6 @@ document.addEventListener("DOMContentLoaded", () => {
       );
     }
 
-    // إظهار الصفحة المطلوبة وإخفاء الباقي
     pages.forEach((page) => {
       page.classList.remove("active");
     });
@@ -70,23 +69,19 @@ document.addEventListener("DOMContentLoaded", () => {
       targetPage.classList.add("active");
     }
 
-    // إغلاق قائمة الموبايل
     closeMenu();
 
-    // الرجوع لأعلى الصفحة
     window.scrollTo({
       top: 0,
       behavior: "smooth"
     });
 
-    // تحديث رابط الصفحة
     if (updateHash && window.location.hash !== `#${pageName}`) {
       window.location.hash = pageName;
     }
   }
 
 
-  // الضغط على روابط الصفحات
   pageLinks.forEach((link) => {
 
     link.addEventListener("click", (event) => {
@@ -98,7 +93,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       showPage(pageName, true);
 
-      // زر Call Us يرجع للرئيسية وينزل لقسم التواصل
       if (href === "#contact") {
 
         setTimeout(() => {
@@ -121,7 +115,8 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 
-  // دعم أزرار الرجوع والتقدم في المتصفح
+  // Browser Back / Forward
+
   window.addEventListener("hashchange", () => {
 
     const pageName = window.location.hash.substring(1) || "home";
@@ -131,7 +126,8 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 
-  // تحديد الصفحة عند فتح الموقع
+  // Initial Page
+
   const initialPage = window.location.hash.substring(1) || "home";
 
   showPage(initialPage, false);
@@ -173,83 +169,117 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 
- 
-/* ========================================
-   REVIEWS SLIDER
-======================================== */
-
-function initReviewsSlider() {
+  // ==============================
+  // REVIEWS SLIDER
+  // ==============================
 
   const track = document.querySelector(".review-track");
-  const windowBox = document.querySelector(".review-window");
+  const reviewWindow = document.querySelector(".review-window");
   const images = document.querySelectorAll(".review-track img");
 
-  const prev = document.querySelector(".slider-arrow.prev");
-  const next = document.querySelector(".slider-arrow.next");
+  const prevButton = document.querySelector(".slider-arrow.prev");
+  const nextButton = document.querySelector(".slider-arrow.next");
   const dotsBox = document.querySelector(".slider-dots");
 
-  if (!track || !windowBox || images.length === 0) {
-    console.error("Reviews slider elements not found");
-    return;
-  }
+  if (
+    track &&
+    reviewWindow &&
+    images.length > 0 &&
+    prevButton &&
+    nextButton &&
+    dotsBox
+  ) {
 
-  let current = 0;
+    let currentReview = 0;
 
-  // Create dots
-  dotsBox.innerHTML = "";
+    // Create Dots
 
-  images.forEach((img, index) => {
+    dotsBox.innerHTML = "";
 
-    const dot = document.createElement("button");
+    images.forEach((img, index) => {
 
-    dot.type = "button";
-    dot.className = "slider-dot";
-    dot.setAttribute("aria-label", `Review ${index + 1}`);
+      const dot = document.createElement("button");
 
-    dot.addEventListener("click", () => {
-      showReview(index);
+      dot.type = "button";
+      dot.className = "slider-dot";
+
+      dot.setAttribute(
+        "aria-label",
+        `Review ${index + 1}`
+      );
+
+      dot.addEventListener("click", () => {
+        showReview(index);
+      });
+
+      dotsBox.appendChild(dot);
+
     });
 
-    dotsBox.appendChild(dot);
 
-  });
+    const dots = dotsBox.querySelectorAll(".slider-dot");
 
-  const dots = dotsBox.querySelectorAll(".slider-dot");
 
-  // Show review
-  function showReview(index) {
+    // Show Review
 
-    current = (index + images.length) % images.length;
+    function showReview(index) {
 
-    const width = windowBox.getBoundingClientRect().width;
+      currentReview =
+        (index + images.length) % images.length;
 
-    track.style.transform = `translate3d(-${current * width}px, 0, 0)`;
+      const slideWidth = reviewWindow.clientWidth;
 
-    dots.forEach((dot, i) => {
-      dot.classList.toggle("active", i === current);
+      track.style.transform =
+        `translate3d(-${currentReview * slideWidth}px, 0, 0)`;
+
+      dots.forEach((dot, i) => {
+
+        dot.classList.toggle(
+          "active",
+          i === currentReview
+        );
+
+      });
+
+    }
+
+
+    // Previous Button
+
+    prevButton.addEventListener("click", () => {
+
+      showReview(currentReview - 1);
+
     });
 
+
+    // Next Button
+
+    nextButton.addEventListener("click", () => {
+
+      showReview(currentReview + 1);
+
+    });
+
+
+    // Resize
+
+    window.addEventListener("resize", () => {
+
+      showReview(currentReview);
+
+    });
+
+
+    // First Review
+
+    showReview(0);
+
+  } else {
+
+    console.warn("Reviews slider: Some elements are missing.");
+
   }
-
-  // Previous
-  prev.addEventListener("click", () => {
-    showReview(current - 1);
-  });
-
-  // Next
-  next.addEventListener("click", () => {
-    showReview(current + 1);
-  });
-
-  // Resize
-  window.addEventListener("resize", () => {
-    showReview(current);
-  });
-
-  showReview(0);
-}
-
-document.addEventListener("DOMContentLoaded", initReviewsSlider);
 
 
   // ==============================
