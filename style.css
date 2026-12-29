@@ -281,7 +281,7 @@ section {
   .hero-button {
     position: static;
     left: none;
-    bottom: 12px auto 0;
+    bottom: 16px auto 0;
     transform:  flex;
     margin:  fit-content;
 
