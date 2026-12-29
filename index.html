@@ -175,79 +175,71 @@
       </section>
 
 
-    // ==============================
-// REVIEWS SLIDER
-// ==============================
+ 
+<!-- ========================================
+     REVIEWS SECTION
+======================================== -->
 
-const reviewTrack = document.querySelector(".review-track");
-const reviewWindow = document.querySelector(".review-window");
-const reviewImages = document.querySelectorAll(".review-track img");
+<section class="section reviews-section" id="reviews">
 
-const prevButton = document.querySelector(".slider-arrow.prev");
-const nextButton = document.querySelector(".slider-arrow.next");
-const dotsContainer = document.querySelector(".slider-dots");
+  <div class="section-heading">
 
-let currentReview = 0;
+    <p class="eyebrow">Kind Words</p>
 
-if (reviewTrack && reviewWindow && reviewImages.length > 0) {
+    <h2>Customer Reviews</h2>
 
-  // إنشاء نقاط التنقل
-  dotsContainer.innerHTML = "";
+    <p class="section-description">
+      Your love is our greatest compliment.
+    </p>
 
-  reviewImages.forEach((image, index) => {
+  </div>
 
-    const dot = document.createElement("button");
+  <div class="review-slider">
 
-    dot.classList.add("slider-dot");
-    dot.setAttribute("aria-label", `Review ${index + 1}`);
+    <!-- PREVIOUS ARROW -->
+    <button
+      class="slider-arrow prev"
+      type="button"
+      aria-label="Previous review"
+    >
+      &#10094;
+    </button>
 
-    dot.addEventListener("click", () => {
-      showReview(index);
-    });
+    <!-- REVIEWS IMAGES -->
+    <div class="review-window">
 
-    dotsContainer.appendChild(dot);
+      <div class="review-track">
 
-  });
+        <img src="images/reviews/review-1.jpg" alt="Customer Review 1">
 
-  const dots = dotsContainer.querySelectorAll(".slider-dot");
+        <img src="images/reviews/review-2.jpg" alt="Customer Review 2">
 
-  // عرض الريفيو المطلوب
-  function showReview(index) {
+        <img src="images/reviews/review-3.jpg" alt="Customer Review 3">
 
-    currentReview = (index + reviewImages.length) % reviewImages.length;
+        <img src="images/reviews/review-4.jpg" alt="Customer Review 4">
 
-    const slideWidth = reviewWindow.clientWidth;
+        <img src="images/reviews/review-5.jpg" alt="Customer Review 5">
 
-    reviewTrack.style.transform =
-      `translateX(-${currentReview * slideWidth}px)`;
+      </div>
 
-    dots.forEach((dot, i) => {
-      dot.classList.toggle("active", i === currentReview);
-    });
+    </div>
 
-  }
+    <!-- NEXT ARROW -->
+    <button
+      class="slider-arrow next"
+      type="button"
+      aria-label="Next review"
+    >
+      &#10095;
+    </button>
 
-  // السهم السابق
-  if (prevButton) {
-    prevButton.addEventListener("click", () => {
-      showReview(currentReview - 1);
-    });
-  }
+  </div>
 
-  // السهم التالي
-  if (nextButton) {
-    nextButton.addEventListener("click", () => {
-      showReview(currentReview + 1);
-    });
-  }
+  <!-- NAVIGATION DOTS -->
+  <div class="slider-dots"></div>
 
-  // تحديث المقاس عند تغيير حجم الشاشة
-  window.addEventListener("resize", () => {
-    showReview(currentReview);
-  });
+</section>
 
-  showReview(0);
-}
 
       <!-- CONTACT -->
 
