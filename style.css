@@ -278,20 +278,16 @@ section {
     padding-bottom: 0;
   }
 
-  .hero-button {
+   .hero-button {
     position: static;
-    left: none;
-    bottom: 16px auto 0;
-    transform:  flex;
-    margin:  fit-content;
+    transform: none;
+    margin: 16px auto 0;
+    display: flex;
+    width: fit-content;
+    min-width: 140px;
+    padding: 13px 22px;
+    font-size: 10px;
 
-    padding: 5px 11px;
-    font-size: 9px;
-    letter-spacing: 0.5px;
-    border-radius: 3px;
-    white-space: nowrap;
-  }
-}
   }
 }
 /* ========================================
