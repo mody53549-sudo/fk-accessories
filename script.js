@@ -173,107 +173,83 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 
-  // ==============================
-  // REVIEWS SLIDER
-  // ==============================
+ 
+/* ========================================
+   REVIEWS SLIDER
+======================================== */
 
-  const reviewsTrack = document.querySelector(".reviews-track");
-  const reviewCards = document.querySelectorAll(".review-card");
-  const prevButton = document.querySelector(".reviews-prev");
-  const nextButton = document.querySelector(".reviews-next");
-  const dotsContainer = document.querySelector(".reviews-dots");
+function initReviewsSlider() {
 
-  let currentReview = 0;
-  let touchStartX = 0;
-  let touchEndX = 0;
+  const track = document.querySelector(".review-track");
+  const windowBox = document.querySelector(".review-window");
+  const images = document.querySelectorAll(".review-track img");
 
-  if (reviewsTrack && reviewCards.length > 0) {
+  const prev = document.querySelector(".slider-arrow.prev");
+  const next = document.querySelector(".slider-arrow.next");
+  const dotsBox = document.querySelector(".slider-dots");
 
-    // إنشاء النقاط
-    if (dotsContainer) {
+  if (!track || !windowBox || images.length === 0) {
+    console.error("Reviews slider elements not found");
+    return;
+  }
 
-      dotsContainer.innerHTML = "";
+  let current = 0;
 
-      reviewCards.forEach((_, index) => {
+  // Create dots
+  dotsBox.innerHTML = "";
 
-        const dot = document.createElement("button");
+  images.forEach((img, index) => {
 
-        dot.classList.add("review-dot");
-        dot.setAttribute("aria-label", `Review ${index + 1}`);
+    const dot = document.createElement("button");
 
-        dot.addEventListener("click", () => {
-          showReview(index);
-        });
+    dot.type = "button";
+    dot.className = "slider-dot";
+    dot.setAttribute("aria-label", `Review ${index + 1}`);
 
-        dotsContainer.appendChild(dot);
+    dot.addEventListener("click", () => {
+      showReview(index);
+    });
 
-      });
+    dotsBox.appendChild(dot);
 
-    }
+  });
 
-    const dots = dotsContainer
-      ? dotsContainer.querySelectorAll(".review-dot")
-      : [];
+  const dots = dotsBox.querySelectorAll(".slider-dot");
 
-    function showReview(index) {
+  // Show review
+  function showReview(index) {
 
-      currentReview =
-        (index + reviewCards.length) % reviewCards.length;
+    current = (index + images.length) % images.length;
 
-      reviewsTrack.style.transform =
-        `translateX(${currentReview * 100}%)`;
+    const width = windowBox.getBoundingClientRect().width;
 
-      dots.forEach((dot, dotIndex) => {
-        dot.classList.toggle(
-          "active",
-          dotIndex === currentReview
-        );
-      });
+    track.style.transform = `translate3d(-${current * width}px, 0, 0)`;
 
-    }
-
-    // السابق
-    if (prevButton) {
-      prevButton.addEventListener("click", () => {
-        showReview(currentReview - 1);
-      });
-    }
-
-    // التالي
-    if (nextButton) {
-      nextButton.addEventListener("click", () => {
-        showReview(currentReview + 1);
-      });
-    }
-
-    // السحب على الموبايل
-    reviewsTrack.addEventListener("touchstart", (event) => {
-
-      touchStartX = event.changedTouches[0].screenX;
-
-    }, { passive: true });
-
-    reviewsTrack.addEventListener("touchend", (event) => {
-
-      touchEndX = event.changedTouches[0].screenX;
-
-      const difference = touchStartX - touchEndX;
-
-      if (Math.abs(difference) > 50) {
-
-        if (difference > 0) {
-          showReview(currentReview + 1);
-        } else {
-          showReview(currentReview - 1);
-        }
-
-      }
-
-    }, { passive: true });
-
-    showReview(0);
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("active", i === current);
+    });
 
   }
+
+  // Previous
+  prev.addEventListener("click", () => {
+    showReview(current - 1);
+  });
+
+  // Next
+  next.addEventListener("click", () => {
+    showReview(current + 1);
+  });
+
+  // Resize
+  window.addEventListener("resize", () => {
+    showReview(current);
+  });
+
+  showReview(0);
+}
+
+document.addEventListener("DOMContentLoaded", initReviewsSlider);
 
 
   // ==============================
