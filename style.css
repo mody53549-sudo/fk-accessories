@@ -279,11 +279,11 @@ section {
   }
 
   .hero-button {
-    position: absolute;
-    left: 50%;
-    bottom: 18px;
-    transform: translateX(-50%);
-    margin: 0;
+    position: static;
+    left: none;
+    bottom: 12px auto 0;
+    transform:  flex;
+    margin:  fit-content;
 
     padding: 5px 11px;
     font-size: 9px;
