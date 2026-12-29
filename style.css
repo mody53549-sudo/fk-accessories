@@ -285,9 +285,9 @@ section {
     transform: translateX(-50%);
     margin: 0;
 
-    padding: 8px 18px;
-    font-size: 11px;
-    letter-spacing: 1px;
+    padding: 5px 11px;
+    font-size: 9px;
+    letter-spacing: 0.5px;
     border-radius: 3px;
     white-space: nowrap;
   }
